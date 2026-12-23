@@ -130,7 +130,7 @@ def build_pt() -> FPDF:
         "Desenvolvedor Full Stack Sênior com mais de 8 anos de experiência em desenvolvimento "
         "web, sistemas, aplicativos mobile, automação e integração de IA. Atualmente na Andv, "
         "com histórico em Fiocruz, IFF, JBS/Seara e fundação da Vancouver Tec. Especialista em "
-        "Laravel, Livewire, Node.js, React, Next.js, Docker, AWS e arquitetura de software. "
+        "Laravel, Livewire, Node.js, React, Next.js, Docker, AWS, IA aplicada e arquitetura de software. "
         "Formado em Análise de Sistemas (UFBRA). Aberto a oportunidades em regime CLT ou PJ, "
         "remoto ou híbrido, como Tech Lead, Senior Full Stack Developer ou consultor de "
         "transformação digital."
@@ -142,6 +142,8 @@ def build_pt() -> FPDF:
         "06/2026 - Presente",
         "Andv | Sistemas, Aplicativos e Automação com IA | Remoto",
         [
+            "Arquitetou o Backoffice de Mensageria da PoupeTempo: camada separada, integrada por API ao sistema central, que centraliza WhatsApp, SMS, e-mail e Telegram (Node.js, TypeScript, Fastify, Svelte, PostgreSQL, RabbitMQ, Grafana).",
+            "Arquitetou o Xavier, orquestrador de vendas com IA (Qwen em GPU própria e Claude como reserva), da abertura ao pós-venda, com regras em código que conferem cada resposta e leitura de documentos por OCR em Python.",
             "Desenvolve sistemas web sob medida com automação inteligente e integração de IA (Claude, ChatGPT, n8n).",
             "Constrói aplicativos mobile Android/iOS e integrações via API e webhooks.",
             "Atua em projetos de transformação digital: ERP, CRM, dashboards e automação de processos.",
@@ -218,8 +220,8 @@ def build_pt() -> FPDF:
             (
                 "Conhecimentos Técnicos",
                 "PHP, Laravel, Livewire, Node.js, Python, Ruby on Rails, React, Next.js, "
-                "React Native, TypeScript, Java, C#/.NET, MySQL, PostgreSQL, MongoDB, Redis, "
-                "Docker, AWS, Azure, Nginx, CI/CD, REST API, Microservices, DDD, IA/LLM",
+                "Svelte, React Native, TypeScript, Fastify, Java, C#/.NET, MySQL, PostgreSQL, MongoDB, Redis, RabbitMQ, "
+                "Docker, AWS, Azure, Nginx, CI/CD, REST API, Microservices, arquitetura hexagonal, DDD, IA/LLM (Claude, Qwen), OCR",
             ),
             (
                 "Soft Skills",
@@ -266,7 +268,7 @@ def build_en() -> FPDF:
         "Senior Full Stack Developer with 8+ years of experience building web systems, mobile apps, "
         "automation platforms and AI integrations. Currently at Andv, with a proven track record at "
         "Fiocruz, IFF, JBS/Seara and as founder of Vancouver Tec. Expert in Laravel, Livewire, "
-        "Node.js, React, Next.js, Docker, AWS and software architecture. Bachelor's degree in Systems "
+        "Node.js, React, Next.js, Docker, AWS, applied AI and software architecture. Bachelor's degree in Systems "
         "Analysis (UFBRA). Open to CLT (employee) and PJ (contractor) opportunities, remote or hybrid, "
         "as Tech Lead, Senior Full Stack Developer or digital transformation consultant."
     )
@@ -277,6 +279,8 @@ def build_en() -> FPDF:
         "06/2026 - Present",
         "Andv | Systems, Apps & AI Automation | Remote",
         [
+            "Architected PoupeTempo's Messaging Backoffice: a separate layer, integrated with the core system via API, that centralizes WhatsApp, SMS, email and Telegram (Node.js, TypeScript, Fastify, Svelte, PostgreSQL, RabbitMQ, Grafana).",
+            "Architected Xavier, an AI sales orchestrator (self-hosted Qwen on GPU, Claude as fallback) from opening to after-sales, with coded rules that check every reply and Python OCR for document reading.",
             "Builds custom web systems with intelligent automation and AI integration (Claude, ChatGPT, n8n).",
             "Develops Android/iOS mobile apps and integrations via API and webhooks.",
             "Works on digital transformation projects: ERP, CRM, dashboards and process automation.",
@@ -353,8 +357,8 @@ def build_en() -> FPDF:
             (
                 "Technical Skills",
                 "PHP, Laravel, Livewire, Node.js, Python, Ruby on Rails, React, Next.js, "
-                "React Native, TypeScript, Java, C#/.NET, MySQL, PostgreSQL, MongoDB, Redis, "
-                "Docker, AWS, Azure, Nginx, CI/CD, REST API, Microservices, DDD, AI/LLM",
+                "Svelte, React Native, TypeScript, Fastify, Java, C#/.NET, MySQL, PostgreSQL, MongoDB, Redis, RabbitMQ, "
+                "Docker, AWS, Azure, Nginx, CI/CD, REST API, Microservices, hexagonal architecture, DDD, AI/LLM (Claude, Qwen), OCR",
             ),
             (
                 "Soft Skills",
@@ -388,7 +392,8 @@ def build_en() -> FPDF:
 
 
 def main() -> None:
-    targets = [OUTPUT_DIR, HTDOCS_DIR]
+    # A pasta do servidor só existe quando o script roda na própria VPS.
+    targets = [OUTPUT_DIR] + ([HTDOCS_DIR] if HTDOCS_DIR.parent.exists() else [])
     files = [
         ("Curriculo-Rafael-Ferreira-da-Silva-2026.pdf", build_pt()),
         ("Resume-Rafael-Ferreira-da-Silva-2026.pdf", build_en()),

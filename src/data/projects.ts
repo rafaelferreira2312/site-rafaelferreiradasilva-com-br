@@ -3,7 +3,11 @@ import type { Locale } from "./i18n";
 export interface Project {
   id: string;
   slug: string;
-  status: "open-source" | "coming-soon";
+  status: "open-source" | "coming-soon" | "production";
+  /** Empresa onde o projeto foi feito; agrupa o card na faixa corporativa. */
+  company?: string;
+  /** Print da tela, só com dados de demonstração. */
+  image?: string;
   stack: string;
   github?: string;
   demo?: string;
@@ -20,6 +24,100 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "backoffice",
+    slug: "backoffice",
+    image: "/assets/img/projetos/backoffice.webp",
+    status: "production",
+    company: "Andv · PoupeTempo",
+    stack: "Node.js 22 · TypeScript · Fastify · Svelte 5 · PostgreSQL · RabbitMQ · Grafana",
+    featured: true,
+    translations: {
+      pt: {
+        name: "Backoffice de Mensageria",
+        challenge:
+          "O cliente precisava centralizar WhatsApp, SMS, e-mail e Telegram e enxergar filas, falhas e volume, sem sobrecarregar o sistema central da empresa.",
+        architecture:
+          "Arquitetei uma camada separada e integrada por API: monorepo hexagonal com Fastify, um processo por worker, RabbitMQ com quorum queues e dead-letter, credenciais criptografadas e monitoramento com Prometheus, Grafana e Loki.",
+        result:
+          "O sistema central pede o envio e o Backoffice cuida do resto: campanhas por setor, avisos financeiros, contratos e validação de telefones, com deploy independente.",
+      },
+      en: {
+        name: "Messaging Backoffice",
+        challenge:
+          "The client needed to centralize WhatsApp, SMS, email and Telegram and see queues, failures and volume, without overloading the company's core system.",
+        architecture:
+          "I architected a separate layer integrated via API: a hexagonal monorepo with Fastify, one process per worker, RabbitMQ quorum queues with dead-lettering, encrypted credentials and monitoring with Prometheus, Grafana and Loki.",
+        result:
+          "The core system requests a send and the Backoffice handles the rest: department campaigns, billing notices, contracts and phone validation, with independent deploys.",
+      },
+      es: {
+        name: "Backoffice de Mensajería",
+        challenge:
+          "El cliente necesitaba centralizar WhatsApp, SMS, e-mail y Telegram y ver colas, fallos y volumen, sin sobrecargar el sistema central de la empresa.",
+        architecture:
+          "Diseñé una capa separada e integrada por API: monorepo hexagonal con Fastify, un proceso por worker, RabbitMQ con quorum queues y dead-letter, credenciales cifradas y monitoreo con Prometheus, Grafana y Loki.",
+        result:
+          "El sistema central pide el envío y el Backoffice se encarga del resto: campañas por sector, avisos financieros, contratos y validación de teléfonos, con deploy independiente.",
+      },
+      he: {
+        name: "Messaging Backoffice",
+        challenge:
+          "הלקוח נזקק לרכז WhatsApp, SMS, אימייל ו-Telegram ולראות תורים, תקלות ונפחים, בלי להעמיס על המערכת המרכזית של החברה.",
+        architecture:
+          "תכננתי שכבה נפרדת המשולבת דרך API: ‏monorepo הקסגונלי עם Fastify, תהליך נפרד לכל worker, ‏RabbitMQ עם quorum queues ו-dead-letter, הצפנת credentials וניטור עם Prometheus, Grafana ו-Loki.",
+        result:
+          "המערכת המרכזית מבקשת שליחה וה-Backoffice מטפל בכל השאר: קמפיינים, הודעות חיוב, חוזים ואימות טלפונים, עם deploy עצמאי.",
+      },
+    },
+  },
+  {
+    id: "xavier-orquestrador",
+    slug: "xavier-orquestrador",
+    image: "/assets/img/projetos/xavier.webp",
+    status: "production",
+    company: "Andv · PoupeTempo",
+    stack: "Node.js · TypeScript · Svelte · PostgreSQL · Python · OCR · Qwen · Claude",
+    featured: true,
+    translations: {
+      pt: {
+        name: "Xavier — Orquestrador de Vendas com IA",
+        challenge:
+          "O cliente precisava conduzir vendas por WhatsApp em todas as fases com IA, sem que ela inventasse preço, prazo ou promessa.",
+        architecture:
+          "Arquitetei uma camada própria, integrada por API ao sistema central: a IA interpreta e escreve; o código decide a fase e fiscaliza cada resposta. Qwen em GPU própria é o principal, Claude é a reserva e a vendedora assume se os dois falharem.",
+        result:
+          "Orquestra da abertura ao pós-venda, com modos autônomo e consultivo, leitura de documentos por OCR e raio-x de cada decisão da IA em tempo real.",
+      },
+      en: {
+        name: "Xavier — AI Sales Orchestrator",
+        challenge:
+          "The client needed AI to run WhatsApp sales through every stage, without inventing prices, deadlines or promises.",
+        architecture:
+          "I architected a dedicated layer, integrated with the core system via API: AI interprets and writes; code decides the stage and checks every reply. Self-hosted Qwen on GPU is primary, Claude is the fallback, and a salesperson takes over if both fail.",
+        result:
+          "Orchestrates from opening to after-sales, with autonomous and advisory modes, OCR document reading and a real-time x-ray of every AI decision.",
+      },
+      es: {
+        name: "Xavier — Orquestador de Ventas con IA",
+        challenge:
+          "El cliente necesitaba conducir ventas por WhatsApp en todas las fases con IA, sin que inventara precios, plazos o promesas.",
+        architecture:
+          "Diseñé una capa propia, integrada por API al sistema central: la IA interpreta y escribe; el código decide la fase y fiscaliza cada respuesta. Qwen en GPU propia es el principal, Claude es la reserva y la vendedora asume si ambos fallan.",
+        result:
+          "Orquesta desde la apertura hasta la posventa, con modos autónomo y consultivo, lectura de documentos por OCR y una radiografía de cada decisión de la IA en tiempo real.",
+      },
+      he: {
+        name: "Xavier — AI Sales Orchestrator",
+        challenge:
+          "הלקוח נזקק ל-AI שינהל מכירות ב-WhatsApp בכל השלבים, בלי להמציא מחירים, מועדים או הבטחות.",
+        architecture:
+          "תכננתי שכבה ייעודית המשולבת במערכת המרכזית דרך API: ה-AI מפרש וכותב; הקוד קובע את השלב ובודק כל תשובה. Qwen על GPU עצמאי הוא הראשי, Claude הוא הגיבוי, ונציגת מכירות מחליפה אם שניהם נכשלים.",
+        result:
+          "מתזמר מהפתיחה ועד לאחר המכירה, עם מצב אוטונומי ומצב מייעץ, קריאת מסמכים ב-OCR ותיעוד כל החלטה בזמן אמת.",
+      },
+    },
+  },
   {
     id: "devforge",
     slug: "devforge",

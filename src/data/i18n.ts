@@ -57,6 +57,9 @@ export interface Translation {
     comingSoon: string;
     inProduction: string;
     openSource: string;
+    companyTitle: string;
+    ownTitle: string;
+    demoData: string;
   };
   architecture: {
     title: string;
@@ -158,15 +161,18 @@ export const translations: Record<Locale, Translation> = {
     },
     projects: {
       title: "Projetos de Elite & Cases de Sucesso",
-      subtitle: "Open source e engenharia de software de alto impacto",
+      subtitle: "Sistemas corporativos em produção, IA aplicada e open source",
       challenge: "Desafio",
       architecture: "Arquitetura",
       result: "Resultado",
       viewRepo: "Ver repositório",
       viewDemo: "Ver site",
       comingSoon: "Em breve",
-      inProduction: "Open Source",
+      inProduction: "Em produção",
       openSource: "Open Source",
+      companyTitle: "Projetos na Andv · PoupeTempo",
+      ownTitle: "Open source e projetos próprios",
+      demoData: "Tela do sistema com dados de demonstração",
     },
     architecture: {
       title: "The Architecture Playground",
@@ -290,15 +296,18 @@ export const translations: Record<Locale, Translation> = {
     },
     projects: {
       title: "Elite Projects & Success Cases",
-      subtitle: "Open source and high-impact software engineering",
+      subtitle: "Enterprise systems in production, applied AI and open source",
       challenge: "Challenge",
       architecture: "Architecture",
       result: "Result",
       viewRepo: "View repository",
       viewDemo: "View site",
       comingSoon: "Coming soon",
-      inProduction: "Open Source",
+      inProduction: "In production",
       openSource: "Open Source",
+      companyTitle: "Projects at Andv · PoupeTempo",
+      ownTitle: "Open source and personal projects",
+      demoData: "System screen with demo data",
     },
     architecture: {
       title: "The Architecture Playground",
@@ -422,15 +431,18 @@ export const translations: Record<Locale, Translation> = {
     },
     projects: {
       title: "Proyectos de Elite & Casos de Éxito",
-      subtitle: "Open source e ingeniería de software de alto impacto",
+      subtitle: "Sistemas corporativos en producción, IA aplicada y open source",
       challenge: "Desafío",
       architecture: "Arquitectura",
       result: "Resultado",
       viewRepo: "Ver repositorio",
       viewDemo: "Ver sitio",
       comingSoon: "Próximamente",
-      inProduction: "Open Source",
+      inProduction: "En producción",
       openSource: "Open Source",
+      companyTitle: "Proyectos en Andv · PoupeTempo",
+      ownTitle: "Open source y proyectos propios",
+      demoData: "Pantalla del sistema con datos de demostración",
     },
     architecture: {
       title: "The Architecture Playground",
@@ -537,15 +549,18 @@ export const translations: Record<Locale, Translation> = {
     },
     projects: {
       title: "פרויקטים מובילים & מקרי הצלחה",
-      subtitle: "קוד פתוח והנדסת תוכנה בעלת השפעה",
+      subtitle: "מערכות ארגוניות בייצור, AI יישומי וקוד פתוח",
       challenge: "אתגר",
       architecture: "ארכיטקטורה",
       result: "תוצאה",
       viewRepo: "צפה במאגר",
       viewDemo: "פתח אתר",
       comingSoon: "בקרוב",
-      inProduction: "קוד פתוח",
+      inProduction: "בייצור",
       openSource: "קוד פתוח",
+      companyTitle: "פרויקטים ב-Andv · PoupeTempo",
+      ownTitle: "קוד פתוח ופרויקטים אישיים",
+      demoData: "מסך המערכת עם נתוני הדגמה",
     },
     architecture: {
       title: "The Architecture Playground",
